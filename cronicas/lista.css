@@ -55,6 +55,11 @@
 .foro-cronica .sr li.row .sr-up{display:flex;align-items:center;gap:12px}
 
 /* temporadas */
+@counter-style acto{system:fixed;symbols:"壹" "貳" "參" "肆" "伍" "陸" "柒" "捌" "玖" "拾"}
+.temporadas{counter-reset:tem}
+.tem{counter-increment:tem}
+.tem-se b::before{content:counter(tem,acto)}
+.tem-pl .acto::before{content:"제" counter(tem) "막"}
 .foro-cronica .tem{position:relative;height:204px;overflow:hidden;border-top:1px solid var(--filo);color:var(--littera)}
 .foro-cronica .temporada-proxima{height:146px;cursor:default}
 .tem::before,.tem::after{content:"";position:absolute;inset:0;pointer-events:none}
