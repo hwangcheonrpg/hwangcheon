@@ -1,0 +1,114 @@
+/* CRÓNICA (/f9): lista de temporadas */
+@font-face{font-family:acto;src:url(data:font/woff2;base64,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) format("woff2")}
+
+/* LA FOTO DE CADA TEMPORADA (2240 px de ancho): cambia solo el nombre del archivo */
+.tem-1{--bg-temporada:url(temporada-1.webp)}
+.tem-2{--bg-temporada:url(temporada-2.webp)}
+.tem-3{--bg-temporada:url(temporada-3.webp)}
+.tem-4{--bg-temporada:url(temporada-4.webp)}
+
+/* modos: primero Superficie, después Fondo */
+.foro-cronica{
+	--franja:1;
+	--filo:color-mix(in srgb,var(--littera) 30%,transparent);
+	--velo:color-mix(in srgb,var(--pallor) 24%,transparent);
+	--luz:none;
+	--luz-lejos:grayscale(.65) contrast(.72);
+}
+.abyssus .foro-cronica{
+	--velo:color-mix(in srgb,var(--pallor) 17%,transparent);
+	--luz:contrast(1.12) brightness(.6);
+	--luz-lejos:grayscale(.65) brightness(.46);
+}
+
+/* un solo bloque */
+.foro-cronica{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--filo);background:var(--gs),linear-gradient(color-mix(in srgb,var(--fundus) 82%,transparent),color-mix(in srgb,var(--fundus) 62%,transparent))}
+.foro-cronica > *{grid-column:1/-1}
+.foro-cronica .clear{display:none}
+
+/* cabecera */
+.foro-cronica .ordo-t,.foro-cronica .ordo{box-sizing:border-box;grid-row:1;height:52px;margin:0;border:0;background:none;mask:none}
+.foro-cronica .ordo-t{grid-column:1;display:flex;align-items:center;padding:0 0 0 24px}
+.foro-cronica .ordo-t::before{content:"";width:17px;height:28px;margin-right:12px;background:url(nudo.webp) 50%/contain no-repeat}
+.foro-cronica .ordo-t::after{content:none}
+.foro-cronica .ordo-t a{font-size:30px;line-height:1;text-transform:uppercase;color:var(--littera)}
+.foro-cronica .ordo{grid-column:2;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 24px}
+.foro-cronica .ordo::before,.foro-cronica .ordo::after{content:none}
+.foro-cronica .ordo form{display:flex;align-items:center;gap:8px;margin:0;background:none}
+.foro-cronica #search_keywords{box-sizing:border-box;width:190px;height:26px;padding:0 6px;border:0;border-bottom:1px solid var(--filo);background:none;font:11px/1 Arial,sans-serif;color:var(--littera)}
+.foro-cronica #search_keywords::placeholder{color:var(--littera);opacity:.7}
+.foro-cronica .ins-bt,.foro-cronica input[type=submit]{box-sizing:border-box;height:26px;padding:0 12px;border:1px solid var(--filo);background:none;mask:none;font:bold 9px/24px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--littera)}
+.foro-cronica .ins-bt.rojo,.foro-cronica .ordo-v a{border:1px solid color-mix(in srgb,var(--rubor) 75%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--rubor) 42%,transparent),color-mix(in srgb,var(--rubor) 12%,transparent))}
+
+/* reglas y otros temas sueltos: una línea */
+.foro-cronica .sr{margin:0;padding:0;background:none}
+.foro-cronica .sr ul.topiclist{display:block;margin:0;padding:0;background:none;mask:none}
+.foro-cronica .sr li.sr-c{display:none}
+.foro-cronica .sr li.row{margin:0;border-top:1px solid var(--filo);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pallor) 13%,transparent) 50%,transparent);mask:none}
+.foro-cronica .sr li.row dl.icon{display:flex;align-items:center;gap:22px;height:46px;min-height:0;padding:0 24px}
+.foro-cronica .sr li.row dd.dterm{flex:1;padding:0 0 0 38px}
+.foro-cronica .sr li.row a.topictitle{font-size:12px;letter-spacing:.08em}
+.foro-cronica .sr li.row :is(.sr-por,.sr-ty,.sr-de,.lastpost-avatar){display:none}
+.foro-cronica .sr li.row :is(dd.posts,dd.views,dd.lastpost){display:flex;align-items:center;gap:5px;align-self:center;padding:0;background:none}
+.foro-cronica .sr li.row dd b{font-size:15px}
+.foro-cronica .sr li.row dd dfn{margin:0;font-size:9px}
+.foro-cronica .sr li.row .sr-up{display:flex;align-items:center;gap:12px}
+
+/* temporadas */
+.foro-cronica .tem{position:relative;height:204px;overflow:hidden;border-top:1px solid var(--filo);color:var(--littera)}
+.foro-cronica .temporada-proxima{height:146px;cursor:default}
+.tem::before,.tem::after{content:"";position:absolute;inset:0;pointer-events:none}
+.tem::before{background:var(--bg-temporada) 50% 0/cover no-repeat;filter:var(--luz)}
+.tem::after{background:url(celosia-alta.webp) 0 0/100% 100% no-repeat,radial-gradient(38% 72% at 50% 106%,color-mix(in srgb,var(--fundus) 92%,transparent) 42%,transparent)}
+.temporada-proxima::before{filter:var(--luz-lejos)}
+.temporada-proxima::after{background:url(celosia-baja.webp) 0 0/100% 100% no-repeat,radial-gradient(34% 76% at 50% 106%,color-mix(in srgb,var(--fundus) 88%,transparent) 42%,transparent),linear-gradient(var(--velo) 0 0)}
+.temporada-proxima:nth-child(odd)::after{scale:-1 1}
+
+/* placas */
+.tem-pl{position:absolute;z-index:2;top:50%;left:36px;width:34px;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--lux)}
+.tem-pl.der{left:auto;right:36px}
+.tem-pl small{font:bold 8px/1 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.tem-pl > span{box-sizing:border-box;width:32px;display:flex;flex-direction:column;align-items:center;border:1px solid color-mix(in srgb,var(--lux) 60%,transparent);background:linear-gradient(rgb(12 11 11/.12),rgb(12 11 11/.42))}
+.tem-pl b{padding:7px 0;font:400 16px/1 Hwangcheon,Arial,sans-serif;color:var(--lux)}
+.tem-pl b + b{align-self:stretch;border-top:1px solid color-mix(in srgb,var(--lux) 34%,transparent);text-align:center}
+.tem-pl .acto,.tem-pl .cierre{padding:9px 0;writing-mode:vertical-rl;text-orientation:upright;font:900 15px/1 acto,serif;letter-spacing:3px;margin-bottom:-3px}
+.tem-pl .cierre{font:bold 9px/1 Arial,sans-serif;letter-spacing:2px;margin-bottom:-2px;text-transform:uppercase}
+.tem-pl::after{content:"";border:4px solid transparent;border-top:0;border-bottom:6px solid var(--lux)}
+
+/* centro */
+.tem-ca{position:absolute;z-index:2;inset:auto 0 11px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tem-se{--o:30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%,30% 0;box-sizing:border-box;position:relative;width:40px;height:40px;padding-top:7px;background:color-mix(in srgb,var(--fundus) 80%,transparent);clip-path:polygon(var(--o));font:bold 8px/1 Arial,sans-serif}
+.tem-se::before{content:"";position:absolute;inset:0;background:var(--littera);clip-path:polygon(evenodd,var(--o),calc(30% + .4px) 1px,1px calc(30% + .4px),1px calc(70% - .4px),calc(30% + .4px) calc(100% - 1px),calc(70% - .4px) calc(100% - 1px),calc(100% - 1px) calc(70% - .4px),calc(100% - 1px) calc(30% + .4px),calc(70% - .4px) 1px,calc(30% + .4px) 1px)}
+.tem-se b{display:block;margin-bottom:2px;font:900 17px/1 acto,serif}
+.tem-ca::before{content:"";position:absolute;top:20px;left:50%;width:460px;height:1px;translate:-50% 0;background:linear-gradient(90deg,transparent,var(--littera) 45.6%,transparent 45.6% 54.4%,var(--littera) 54.4%,transparent);opacity:.7}
+.tem-es{display:flex;align-items:center;gap:6px;margin-top:5px;padding:0 34px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rubor) 32%,transparent) 30% 70%,transparent);font:bold 9px/15px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.foro-cronica .tem-es .sr-nv{position:relative;z-index:1;inset:auto;translate:none;width:auto}
+.foro-cronica .tem-es .sr-nv::before,.foro-cronica .tem-es .sr-nv a::before{width:auto;font-size:14px;line-height:15px;color:var(--lacre)}
+.tem-ti{max-width:620px;margin:4px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 28px/1.05 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
+.foro-cronica .tem-ti a.topictitle{font:inherit;letter-spacing:0}
+.tem-ti a::after{content:"";position:absolute;inset:-200px 0 -11px}
+.tem-da{display:flex;align-items:center;gap:4px;margin:5px 0 0;font:10px/14px Arial,sans-serif}
+.tem-da :is(a,time,strong){font-size:10px;font-weight:bold;text-transform:uppercase}
+.tem-da a{position:relative;z-index:1}
+.tem-da i{width:16px}
+.foro-cronica .tem-da .sr-ir a::before{font-size:14px;line-height:14px}
+.temporada-proxima .tem-ca{bottom:9px}
+.temporada-proxima .tem-se{width:34px;height:34px;padding-top:5px;font-size:7px}
+.temporada-proxima .tem-se b{font-size:15px}
+.temporada-proxima .tem-ca::before{top:17px}
+.temporada-proxima .tem-es{margin-top:4px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pallor) 34%,transparent) 30% 70%,transparent)}
+.temporada-proxima .tem-ti{margin-top:3px;font-size:20px}
+.temporada-proxima .tem-da{margin-top:3px}
+
+/* pie */
+.foro-cronica .ordo-p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;padding:10px 24px;border:0;border-top:1px solid var(--filo);background:none;mask:none}
+.foro-cronica .ordo-p form.triv{display:flex;align-items:center;gap:8px;margin:0;padding:0;background:none}
+.foro-cronica .ordo-p form.triv b{font:bold 9px/1 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.foro-cronica .ordo-v{margin-left:auto}
+.foro-cronica .ordo-v a{display:block;padding:0 12px;font:bold 9px/24px Arial,sans-serif}
+.foro-cronica #info_open{flex:1 0 50%;display:flex;align-items:center;gap:6px;margin:0;padding:0;border:0;background:none;font:9px/16px Arial,sans-serif;white-space:nowrap}
+.foro-cronica #info_open :is(dt,dd){flex:none;margin:0;padding:0;font:inherit}
+.foro-cronica #info_open dd + dd{margin-left:14px}
+.foro-cronica .ordo-l{display:flex;align-items:center;gap:14px;margin:0;padding:0;border:0;background:none;font:bold 8px/16px Arial,sans-serif;text-transform:uppercase}
+.foro-cronica .ordo-l span{display:flex;align-items:center;gap:3px}
+.foro-cronica .ordo-l .sr-se::before{width:auto;font-size:16px;line-height:16px}
