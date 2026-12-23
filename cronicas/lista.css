@@ -22,27 +22,27 @@
 }
 
 /* un solo bloque */
-.foro-cronica{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--filo);background:var(--gs),linear-gradient(color-mix(in srgb,var(--fundus) 82%,transparent),color-mix(in srgb,var(--fundus) 62%,transparent))}
-.foro-cronica > *{grid-column:1/-1}
+.foro-cronica{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--filo);background:var(--gs),linear-gradient(color-mix(in srgb,var(--fundus) 82%,transparent),color-mix(in srgb,var(--fundus) 72%,transparent))}
+.foro-cronica > :not(.ordo-ir){grid-column:1/-1;width:auto}
 .foro-cronica .clear{display:none}
 
 /* cabecera */
 .foro-cronica .ordo-t,.foro-cronica .ordo{box-sizing:border-box;grid-row:1;height:52px;margin:0;border:0;background:none;mask:none}
-.foro-cronica .ordo-t{grid-column:1;display:flex;align-items:center;padding:0 0 0 24px}
+.foro-cronica .ordo-t{grid-column:1;display:flex;align-items:center;justify-content:flex-start;padding:0 0 0 24px}
 .foro-cronica .ordo-t::before{content:"";width:17px;height:28px;margin-right:12px;background:url(nudo.webp) 50%/contain no-repeat}
 .foro-cronica .ordo-t::after{content:none}
 .foro-cronica .ordo-t a{font-size:30px;line-height:1;text-transform:uppercase;color:var(--littera)}
 .foro-cronica .ordo{grid-column:2;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 24px}
 .foro-cronica .ordo::before,.foro-cronica .ordo::after{content:none}
-.foro-cronica .ordo form{display:flex;align-items:center;gap:8px;margin:0;background:none}
-.foro-cronica #search_keywords{box-sizing:border-box;width:190px;height:26px;padding:0 6px;border:0;border-bottom:1px solid var(--filo);background:none;font:11px/1 Arial,sans-serif;color:var(--littera)}
-.foro-cronica #search_keywords::placeholder{color:var(--littera);opacity:.7}
-.foro-cronica .ins-bt,.foro-cronica input[type=submit]{box-sizing:border-box;height:26px;padding:0 12px;border:1px solid var(--filo);background:none;mask:none;font:bold 9px/24px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--littera)}
-.foro-cronica .ins-bt.rojo,.foro-cronica .ordo-v a{border:1px solid color-mix(in srgb,var(--rubor) 75%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--rubor) 42%,transparent),color-mix(in srgb,var(--rubor) 12%,transparent))}
+.foro-cronica .ordo form{flex:none;width:auto;display:flex;align-items:center;gap:8px;margin:0;background:none}
+#main-content .foro-cronica #search_keywords{box-sizing:border-box;flex:none;width:200px;min-width:0;height:26px;padding:0 6px;border:0;border-bottom:1px solid var(--filo);background:none;font:11px/1 Arial,sans-serif;color:var(--littera)}
+#main-content .foro-cronica #search_keywords::placeholder{color:var(--littera);opacity:.7}
+#main-content #lista.foro-cronica :is(.ins-bt,input[type=submit]){box-sizing:border-box;height:26px!important;padding:0 12px;border:1px solid var(--filo);background:none;mask:none;font:bold 9px/24px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--littera)!important}
+#main-content #lista.foro-cronica :is(.ins-bt.rojo,.ordo-v a){border:1px solid color-mix(in srgb,var(--rubor) 75%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--rubor) 42%,transparent),color-mix(in srgb,var(--rubor) 12%,transparent))}
 
 /* reglas y otros temas sueltos: una línea */
 .foro-cronica .sr{margin:0;padding:0;background:none}
-.foro-cronica .sr ul.topiclist{display:block;margin:0;padding:0;background:none;mask:none}
+#lista.foro-cronica .sr ul.topiclist{display:block;margin:0;padding:0;background:none;mask:none}
 .foro-cronica .sr li.sr-c{display:none}
 .foro-cronica .sr li.row{margin:0;border-top:1px solid var(--filo);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pallor) 13%,transparent) 50%,transparent);mask:none}
 .foro-cronica .sr li.row dl.icon{display:flex;align-items:center;gap:22px;height:46px;min-height:0;padding:0 24px}
@@ -102,13 +102,13 @@
 
 /* pie */
 .foro-cronica .ordo-p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;padding:10px 24px;border:0;border-top:1px solid var(--filo);background:none;mask:none}
-.foro-cronica .ordo-p form.triv{display:flex;align-items:center;gap:8px;margin:0;padding:0;background:none}
+.foro-cronica .ordo-p form.triv{display:flex;height:26px;align-items:center;gap:8px;margin:0;padding:0;background:none}
 .foro-cronica .ordo-p form.triv b{font:bold 9px/1 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .foro-cronica .ordo-v{margin-left:auto}
 .foro-cronica .ordo-v a{display:block;padding:0 12px;font:bold 9px/24px Arial,sans-serif}
-.foro-cronica #info_open{flex:1 0 50%;display:flex;align-items:center;gap:6px;margin:0;padding:0;border:0;background:none;font:9px/16px Arial,sans-serif;white-space:nowrap}
+.foro-cronica #info_open{flex:1 1 44%;min-width:0;display:flex;align-items:baseline;gap:6px;margin:0;padding:0;border:0;background:none;font:9px/16px Arial,sans-serif}
 .foro-cronica #info_open :is(dt,dd){flex:none;margin:0;padding:0;font:inherit}
-.foro-cronica #info_open dd + dd{margin-left:14px}
-.foro-cronica .ordo-l{display:flex;align-items:center;gap:14px;margin:0;padding:0;border:0;background:none;font:bold 8px/16px Arial,sans-serif;text-transform:uppercase}
+.foro-cronica #info_open dd + dd{flex:1;min-width:0;margin-left:14px}
+.foro-cronica .ordo-l{flex:none;display:flex;align-items:center;gap:14px;margin:0;padding:0;border:0;background:none;font:bold 8px/16px Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .foro-cronica .ordo-l span{display:flex;align-items:center;gap:3px}
 .foro-cronica .ordo-l .sr-se::before{width:auto;font-size:16px;line-height:16px}
