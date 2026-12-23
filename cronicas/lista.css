@@ -16,9 +16,9 @@
 	--luz-lejos:grayscale(.65) contrast(.72);
 }
 .abyssus .foro-cronica{
-	--velo:color-mix(in srgb,var(--pallor) 17%,transparent);
+	--velo:color-mix(in srgb,var(--pallor) 10%,transparent);
 	--luz:contrast(1.12) brightness(.6);
-	--luz-lejos:grayscale(.65) brightness(.46);
+	--luz-lejos:grayscale(.65) brightness(.36);
 }
 
 /* un solo bloque */
@@ -47,7 +47,7 @@
 .foro-cronica .sr li.row{margin:0;border-top:1px solid var(--filo);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pallor) 13%,transparent) 50%,transparent);mask:none}
 .foro-cronica .sr li.row dl.icon{display:flex;align-items:center;gap:22px;height:46px;min-height:0;padding:0 24px}
 .foro-cronica .sr li.row dd.dterm{flex:1;padding:0 0 0 38px}
-.foro-cronica .sr li.row a.topictitle{font-size:12px;letter-spacing:.08em}
+.foro-cronica .sr li.row a.topictitle{text-decoration:none;font-size:12px;letter-spacing:.08em}
 .foro-cronica .sr li.row :is(.sr-por,.sr-ty,.sr-de,.lastpost-avatar){display:none}
 .foro-cronica .sr li.row :is(dd.posts,dd.views,dd.lastpost){display:flex;align-items:center;gap:5px;align-self:center;padding:0;background:none}
 .foro-cronica .sr li.row dd b{font-size:15px}
@@ -90,12 +90,13 @@
 .foro-cronica .tem-es .sr-nv{position:relative;z-index:1;inset:auto;translate:none;width:auto}
 .foro-cronica .tem-es .sr-nv::before,.foro-cronica .tem-es .sr-nv a::before{width:auto;font-size:14px;line-height:15px;color:var(--lacre)}
 .tem-ti{max-width:620px;margin:4px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 28px/1.05 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
-.foro-cronica .tem-ti a.topictitle{font:inherit;letter-spacing:0}
+.foro-cronica .tem-ti a.topictitle{text-decoration:none;font:inherit;letter-spacing:0}
 .tem-ti a::after{content:"";position:absolute;inset:-200px 0 -11px}
-.tem-da{display:flex;align-items:center;gap:4px;margin:5px 0 0;font:10px/14px Arial,sans-serif}
+.tem-da{margin:5px 0 0;white-space:nowrap;font:10px/14px Arial,sans-serif}
 .tem-da :is(a,time,strong){font-size:10px;font-weight:bold;text-transform:uppercase}
 .tem-da a{position:relative;z-index:1}
-.tem-da i{width:16px}
+.tem-da i{display:inline-block;width:16px}
+.foro-cronica .tem-da .sr-ir{display:inline-block;margin-left:6px;vertical-align:top}
 .foro-cronica .tem-da .sr-ir a::before{font-size:14px;line-height:14px}
 .temporada-proxima .tem-ca{bottom:9px}
 .temporada-proxima .tem-se{width:34px;height:34px;padding-top:5px;font-size:7px}
