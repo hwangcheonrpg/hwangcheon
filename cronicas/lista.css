@@ -79,8 +79,8 @@
 @counter-style acto{system:fixed;symbols:"壹" "貳" "參" "肆" "伍" "陸" "漆" "捌" "玖" "拾"}
 .temporadas{counter-reset:tem}
 .tem{counter-increment:tem}
-.foro-cronica .tem{position:relative;height:204px;overflow:hidden;color:var(--littera)}
-.foro-cronica .temporada-proxima{height:146px;cursor:default}
+.foro-cronica .tem{position:relative;height:212px;overflow:hidden;color:var(--littera)}
+.foro-cronica .temporada-proxima{height:156px;cursor:default}
 .tem::before,.tem::after{content:"";position:absolute;inset:0;pointer-events:none}
 .tem::before{background:radial-gradient(38% 72% at 50% 106%,color-mix(in srgb,var(--fundus) 92%,transparent) 42%,transparent),var(--bg-temporada) 50% 0/cover no-repeat;mask:url(hueco-alta.webp) 0 0/100% 100%;filter:var(--luz)}
 .tem::after{background:var(--alta) 0 0/100% 100% no-repeat}
@@ -113,11 +113,11 @@
 .tem-es{display:flex;align-items:center;gap:6px;margin-top:2px;padding:0 24px;border:1px solid transparent;border-image:url(roja.webp) 52 78 fill/6px 10px stretch;font:bold 9px/18px Arial,sans-serif;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:#f3e6e1}
 .foro-cronica .tem-es .sr-nv{position:relative;z-index:1;inset:auto;translate:none;width:auto;text-indent:0}
 .foro-cronica .tem-es .sr-nv::before,.foro-cronica .tem-es .sr-nv a::before{width:auto;font-size:13px;line-height:18px;color:#f3e6e1}
-.tem-ti{max-width:620px;margin:3px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 28px/1.05 equis,Hwangcheon,Arial,sans-serif;text-transform:uppercase}
+.tem-ti{max-width:620px;margin:4px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 28px/1.05 equis,Hwangcheon,Arial,sans-serif;text-transform:uppercase}
 .foro-cronica .tem-ti a.topictitle{text-decoration:none;font:inherit;letter-spacing:0}
 .tem-ti a::after{content:"";position:absolute;inset:-200px 0 -15px}
-.tem-da{margin:3px 0 0;white-space:nowrap;font:10px/14px Arial,sans-serif}
-.tem-da :is(a,time,strong){font-size:10px;font-weight:bold;text-transform:uppercase}
+.tem-da{margin:8px 0 0;white-space:nowrap;font:9px/14px Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.tem-da :is(a,time,strong){font-size:9px;font-weight:bold}
 .tem-da a{position:relative;z-index:1}
 .tem-da i{display:inline-block;width:16px}
 .foro-cronica .tem-da .sr-ir{display:inline-block;margin-left:6px;vertical-align:top}
@@ -127,8 +127,8 @@
 .temporada-proxima .tem-se b{font-size:18px}
 .temporada-proxima .tem-ca::before{top:17px;width:270px;mask-size:40% 100%}
 .temporada-proxima .tem-es{margin-top:1px;border-image-source:var(--tira);border-image-slice:48 74 fill;line-height:16px;color:var(--littera)}
-.temporada-proxima .tem-ti{margin-top:2px;font-size:20px;letter-spacing:.02em}
-.temporada-proxima .tem-da{margin-top:1px}
+.temporada-proxima .tem-ti{margin-top:4px;font-size:20px;letter-spacing:.02em}
+.temporada-proxima .tem-da{margin-top:7px}
 
 /* pie */
 .foro-cronica .ordo-p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;padding:14px 28px 12px;border:0;background:none;mask:none}
