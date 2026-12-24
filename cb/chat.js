@@ -129,38 +129,51 @@ function revisa(){
 	hora(Date.now());
 	d.documentElement.classList.remove('ausente');
 	if(!ultima()||Date.now()-ultima()<LIMITE)return;
-	var m=d.getElementById('message'),borrador=m.value;
+	var m=d.getElementById('message'),texto=m.value;
 	anota();
 	m.value='/exit por ausente';
 	w.jQuery(m.form).submit();
 	d.documentElement.classList.add('ausente');
-	setTimeout(function(){m.value=borrador},400);
+	setTimeout(function(){m.value=texto},400);
 }
 
 /* al actualizar o cambiar de página sigue dentro; solo sale si la persona lo pide */
-var recien,yendose;
+var recien,estaba,yendose,pide,corte=0,borrador='';
 function hora(v){
 	try{if(v===undefined)return +localStorage.getItem('cb-dentro')||0;localStorage.setItem('cb-dentro',v)}catch(e){return 0}
 }
 function sigue(){
 	var c=w.chatbox;
 	if(yendose)return;
-	if(recien||!hora())anota();
-	if(c.connected)hora(Date.now());
-	else if(recien&&Date.now()-hora()<LIMITE){recien=false;c.connect()}
-	else hora(0);
-	recien=false;
+	if(c.connected){
+		if(!estaba)anota();
+		hora(Date.now());
+	}else if(recien&&Date.now()-hora()<LIMITE){anota();recien=false;c.connect()}
+	else if(estaba)hora(0);
+	estaba=c.connected;recien=false;
 }
+function recarga(){borrador=d.getElementById('message').value;w.location.reload()}
 function vigila(){
-	var c=w.chatbox,sale=c.disconnect,lee=c.refresh;
-	recien=true;
-	c.disconnect=function(){if(!yendose)return sale.apply(c,arguments)};
+	var c=w.chatbox,sale=c.disconnect,lee=c.refresh,m=d.getElementById('message');
+	recien=true;estaba=yendose=pide=false;
+	m.value=borrador;borrador='';
+	d.addEventListener('click',function(e){pide=!!e.target.closest('#chatbox_option_disco')},true);
+	c.disconnect=function(){
+		if(yendose)return;
+		/* fue un corte de la conexión, no la persona: se recarga la sala una vez */
+		if(!pide&&Date.now()-corte>60000){corte=Date.now();setTimeout(recarga,4000);return}
+		return sale.apply(c,arguments);
+	};
 	c.refresh=function(){var r=lee.apply(c,arguments);sigue();return r};
 	w.addEventListener('beforeunload',seVa);
 	if(d.querySelector('#chatbox>p,#cb_connect_option'))sigue();
 }
 function seVa(){yendose=true;setTimeout(function(){yendose=false},4000)}
 addEventListener('beforeunload',seVa);
+/* si entra desde otra pestaña, esta también */
+addEventListener('storage',function(e){
+	if(e.key==='cb-dentro'&&+e.newValue&&e.newValue-e.oldValue>300000&&w&&w.chatbox&&!w.chatbox.connected)recarga();
+});
 if(Date.now()-hora()<LIMITE)sala.loading='eager';
 
 /* menú de cada usuario: suma el mensaje privado */
@@ -209,7 +222,6 @@ function entrar(){
 	d.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
 	d.getElementById('message').addEventListener('input',anota);
 	new MutationObserver(menu).observe(d.body,{childList:true});
-	yendose=false;
 	vigila();
 	revisa();
 }
