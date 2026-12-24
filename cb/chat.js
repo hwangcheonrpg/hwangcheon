@@ -95,12 +95,8 @@ function conLetra(){
 	var m=d.getElementById('message'),f=letra();
 	if(f!==LETRAS[0]&&m.value.trim()&&m.value.charAt(0)!=='/')m.value='[font='+f+']'+m.value+'[/font]';
 }
-/* mensajes que llegan: muestra su letra y ajusta el contorno al alto del avatar */
+/* el contorno sigue el alto real de cada avatar */
 function viste(){
-	d.querySelectorAll('#chatbox .msg').forEach(function(m){
-		if(m.textContent.indexOf('[font=')<0)return;
-		m.innerHTML=m.innerHTML.replace(/\[font=([\w -]+)\]([\s\S]*?)\[\/font\]/gi,function(x,f,t){return LETRAS.indexOf(f)<0?t:'<span style="font-family:'+familia(f)+(f==='Hwangcheon'?';font-size:1.5em;line-height:1.1':'')+'">'+t+'</span>'});
-	});
 	d.querySelectorAll('#chatbox .cb-avatar img').forEach(function(i){
 		function mide(){if(i.naturalWidth)i.closest('.user-msg').style.setProperty('--a',50*i.naturalHeight/i.naturalWidth+'px')}
 		if(i.complete)mide();else i.onload=mide;
