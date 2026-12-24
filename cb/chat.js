@@ -93,6 +93,7 @@ function letras(){
 /* al enviar, el mensaje lleva su letra; los comandos no */
 function conLetra(){
 	var m=d.getElementById('message'),f=letra();
+	if(/^\/exit/.test(m.value))pide=true;
 	if(f!==LETRAS[0]&&m.value.trim()&&m.value.charAt(0)!=='/')m.value='[font='+f+']'+m.value+'[/font]';
 }
 /* el contorno sigue el alto real de cada avatar */
@@ -138,7 +139,7 @@ function revisa(){
 }
 
 /* al actualizar o cambiar de página sigue dentro; solo sale si la persona lo pide */
-var recien,estaba,yendose,pide,corte=0,borrador='';
+var recien,estaba,yendose,pide,pinta,corte=0,borrador='';
 function hora(v){
 	try{if(v===undefined)return +localStorage.getItem('cb-dentro')||0;localStorage.setItem('cb-dentro',v)}catch(e){return 0}
 }
@@ -146,27 +147,51 @@ function sigue(){
 	var c=w.chatbox;
 	if(yendose)return;
 	if(c.connected){
-		if(!estaba)anota();
+		if(!estaba){anota();pide=false}
 		hora(Date.now());
-	}else if(recien&&Date.now()-hora()<LIMITE){anota();recien=false;c.connect()}
-	else if(estaba)hora(0);
+	}else if(recien&&Date.now()-hora()<LIMITE){
+		recien=false;anota();c.connect();abre();
+		return;
+	}else{
+		if(estaba)hora(0);
+		if(!d.getElementById('cb_connect_option'))pinta();
+	}
 	estaba=c.connected;recien=false;
+}
+/* mientras el servidor contesta: la sala abierta si estaba dentro, o cerrada con su botón */
+function abre(){
+	d.getElementById('chatbox').textContent='';
+	d.getElementById('chatbox_footer').style.display='block';
+	d.getElementById('chatbox_messenger_form').style.visibility='visible';
+}
+function cierra(){
+	pinta();
+	d.getElementById('chatbox').insertAdjacentHTML('afterbegin','<p><span class="msg"><strong><em>Está desconectado.</em></strong></span></p>');
 }
 function recarga(){borrador=d.getElementById('message').value;w.location.reload()}
 function vigila(){
-	var c=w.chatbox,sale=c.disconnect,lee=c.refresh,m=d.getElementById('message');
+	var c=w.chatbox,sale=c.disconnect,lee=c.refresh,m=d.getElementById('message'),fuera=true;
 	recien=true;estaba=yendose=pide=false;
 	m.value=borrador;borrador='';
 	d.addEventListener('click',function(e){pide=!!e.target.closest('#chatbox_option_disco')},true);
+	pinta=function(){lee.call(c,{connected:false})};
 	c.disconnect=function(){
-		if(yendose)return;
+		if(yendose||fuera)return;
 		/* fue un corte de la conexión, no la persona: se recarga la sala una vez */
 		if(!pide&&Date.now()-corte>60000){corte=Date.now();setTimeout(recarga,4000);return}
 		return sale.apply(c,arguments);
 	};
-	c.refresh=function(){var r=lee.apply(c,arguments);sigue();return r};
+	c.refresh=function(x){
+		var o=d.getElementById('cb_connect_option');
+		if(x&&'connected' in x)fuera=!x.connected;
+		if(o&&fuera)o.remove();
+		lee.apply(c,arguments);
+		sigue();
+	};
 	w.addEventListener('beforeunload',seVa);
-	if(d.querySelector('#chatbox>p,#cb_connect_option'))sigue();
+	if(d.querySelector('#chatbox>p'))sigue();
+	else if(Date.now()-hora()<LIMITE)abre();
+	else cierra();
 }
 function seVa(){yendose=true;setTimeout(function(){yendose=false},4000)}
 addEventListener('beforeunload',seVa);
@@ -203,7 +228,7 @@ var CSS='.caja{position:absolute;z-index:9;right:28px;bottom:96px;width:300px;bo
 
 function entrar(){
 	w=sala.contentWindow;
-	if(!w||!w.chatbox||w.document===d)return;
+	if(!w||!w.chatbox||w.document===d||w.document.readyState==='loading')return;
 	d=w.document;caja=null;
 	d.documentElement.classList.add('viva');
 	quieta();
@@ -227,6 +252,6 @@ function entrar(){
 }
 new MutationObserver(quieta).observe(raiz,{attributeFilter:['class']});
 sala.addEventListener('load',entrar);
-entrar();
+(function espera(){entrar();if(!d)setTimeout(espera,50)})();
 setInterval(revisa,30000);
 })();
