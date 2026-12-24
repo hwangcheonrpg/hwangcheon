@@ -66,6 +66,47 @@ function rueda(){
 	pinta();
 }
 
+/* letras: las mismas de la caja de escribir del foro, más la de los títulos */
+var LETRAS=['Arial','Arial Black','Comic Sans MS','Courier New','Georgia','Impact','Sans-serif','Serif','Times New Roman','Trebuchet MS','Verdana','Hwangcheon'];
+function familia(f){return /^(sans-)?serif$/i.test(f)?f.toLowerCase():"'"+f+"'"}
+function letra(){
+	var f;
+	try{f=localStorage.getItem('cb-letra')}catch(e){}
+	return LETRAS.indexOf(f)>0?f:LETRAS[0];
+}
+function ponLetra(){
+	var f=letra(),m=d.getElementById('message');
+	m.style.setProperty('font-family',familia(f),'important');
+	m.maxLength=f===LETRAS[0]?1024:1024-f.length-14;
+	d.getElementById('letra').classList.toggle('puesta',f!==LETRAS[0]);
+}
+function letras(){
+	var c=abrir('letras','Letra de tu voz');
+	if(!c)return;
+	c.insertAdjacentHTML('beforeend','<div class="lista">'+LETRAS.map(function(f){return '<button type="button" value="'+f+'"'+(f===letra()?' class="esta"':'')+' style="font-family:'+familia(f)+'">'+f+'</button>'}).join('')+'</div>');
+	c.querySelector('.lista').onclick=function(e){
+		if(!e.target.value)return;
+		try{localStorage.setItem('cb-letra',e.target.value)}catch(x){}
+		ponLetra();cerrar();d.getElementById('message').focus();
+	};
+}
+/* al enviar, el mensaje lleva su letra; los comandos no */
+function conLetra(){
+	var m=d.getElementById('message'),f=letra();
+	if(f!==LETRAS[0]&&m.value.trim()&&m.value.charAt(0)!=='/')m.value='[font='+f+']'+m.value+'[/font]';
+}
+/* mensajes que llegan: muestra su letra y ajusta el contorno al alto del avatar */
+function viste(){
+	d.querySelectorAll('#chatbox .msg').forEach(function(m){
+		if(m.textContent.indexOf('[font=')<0)return;
+		m.innerHTML=m.innerHTML.replace(/\[font=([\w -]+)\]([\s\S]*?)\[\/font\]/gi,function(x,f,t){return LETRAS.indexOf(f)<0?t:'<span style="font-family:'+familia(f)+(f==='Hwangcheon'?';font-size:1.5em;line-height:1.1':'')+'">'+t+'</span>'});
+	});
+	d.querySelectorAll('#chatbox .cb-avatar img').forEach(function(i){
+		function mide(){if(i.naturalWidth)i.closest('.user-msg').style.setProperty('--a',50*i.naturalHeight/i.naturalWidth+'px')}
+		if(i.complete)mide();else i.onload=mide;
+	});
+}
+
 /* caritas y ayuda: la misma ventana de siempre, dentro de una cajita */
 function ventana(u,nombre){
 	if(nombre==='color'){rueda();return null}
@@ -119,6 +160,9 @@ var CSS='.caja{position:absolute;z-index:9;right:28px;bottom:108px;width:300px;b
 +'.muestra{margin:12px 0;padding:9px 12px;background:var(--tinta);font:14px/1.4 Arial}'
 +'.tintas{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:12px}.tintas button{height:20px;padding:0;border:0;cursor:pointer;mask:var(--tipos) 0 0/400% 100%}.tintas button:hover{translate:0 -2px}'
 +'.hex{display:flex;gap:8px}.hex input{flex:1;min-width:0;height:36px;box-sizing:border-box;padding:0 12px;border:0;outline:0;background:var(--tinta);color:var(--hueso);font:14px Arial}.usar{width:104px;height:36px;padding:0;border:0;background:url(BASEpapeleta.webp) 0/100% 100%;color:#1c1a19;cursor:pointer}.usar:hover{rotate:-1.5deg}'
++'.chatbox #letra{order:0;--i:"text_fields"}.chatbox #letra.puesta{background-position:-174px 0}'
++'.lista{display:grid;grid-template-columns:1fr 1fr;gap:5px}.lista button{height:36px;padding:0 10px;border:0;background:rgba(230,224,214,.1);color:#f6f1e8;font-size:13px;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}.lista button[value=Hwangcheon]{font-size:20px}.lista button:hover,.lista .esta{background:var(--rojo)}'
++'@media (max-width:760px){.chatbox #chatbox>p:not(:has(.user-msg)) .msg{padding:0;text-align:center}.chatbox #chatbox>p:not(:has(.user-msg)) .date-and-time{display:none}}'
 +'.ausente #chatbox:has(#cb_connect_option)>p .msg::before{content:"Cerrado por ausencia"}';
 
 function entrar(){
@@ -131,6 +175,13 @@ function entrar(){
 	e.textContent=CSS.replace(/BASE/g,'//cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@main/cb/');
 	d.head.append(e);
 	w.open=ventana;
+	d.getElementById('divcolor').title='Color';
+	d.getElementById('divcolor').insertAdjacentHTML('afterend','<div id="letra" class="fontbutton" title="Letra"></div>');
+	d.getElementById('letra').onclick=letras;
+	ponLetra();
+	d.addEventListener('submit',conLetra,true);
+	new MutationObserver(viste).observe(d.getElementById('chatbox'),{childList:true});
+	viste();
 	d.getElementById('chatbox').addEventListener('click',cerrar);
 	d.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
 	d.getElementById('message').addEventListener('input',anota);
