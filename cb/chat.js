@@ -130,6 +130,7 @@ function ultima(){
 function revisa(){
 	var c=w&&w.chatbox;
 	if(!c||!c.connected)return;
+	hora(Date.now());
 	d.documentElement.classList.remove('ausente');
 	if(!ultima()||Date.now()-ultima()<LIMITE)return;
 	var m=d.getElementById('message'),borrador=m.value;
@@ -140,6 +141,32 @@ function revisa(){
 	setTimeout(function(){m.value=borrador},400);
 }
 
+/* al actualizar o cambiar de página sigue dentro; solo sale si la persona lo pide */
+var recien,yendose;
+function hora(v){
+	try{if(v===undefined)return +localStorage.getItem('cb-dentro')||0;localStorage.setItem('cb-dentro',v)}catch(e){return 0}
+}
+function sigue(){
+	var c=w.chatbox;
+	if(yendose)return;
+	if(recien||!hora())anota();
+	if(c.connected)hora(Date.now());
+	else if(recien&&Date.now()-hora()<LIMITE){recien=false;c.connect()}
+	else hora(0);
+	recien=false;
+}
+function vigila(){
+	var c=w.chatbox,sale=c.disconnect,lee=c.refresh;
+	recien=true;
+	c.disconnect=function(){if(!yendose)return sale.apply(c,arguments)};
+	c.refresh=function(){var r=lee.apply(c,arguments);sigue();return r};
+	w.addEventListener('beforeunload',seVa);
+	if(d.querySelector('#chatbox>p,#cb_connect_option'))sigue();
+}
+function seVa(){yendose=true;setTimeout(function(){yendose=false},4000)}
+addEventListener('beforeunload',seVa);
+if(Date.now()-hora()<LIMITE)sala.loading='eager';
+
 /* menú de cada usuario: suma el mensaje privado */
 function menu(){
 	var m=d.getElementById('chatbox_contextmenu'),p=m&&m.querySelector('a[href^="/u"]'),id=p&&p.getAttribute('href').match(/\d+/);
@@ -147,9 +174,9 @@ function menu(){
 	p.parentNode.insertAdjacentHTML('afterend','<p class="cb-menu-item"><a href="/privmsg?mode=post&amp;u='+id[0]+'" target="_blank">Mensaje privado</a></p>');
 }
 
-var CSS='.caja{position:absolute;z-index:9;right:28px;bottom:108px;width:300px;box-sizing:border-box;padding:16px 18px 18px;background:linear-gradient(rgba(14,13,13,.5),rgba(14,13,13,.5)),var(--papel);color:var(--hueso);filter:drop-shadow(0 10px 16px rgba(0,0,0,.7));mask:linear-gradient(#000,#000) 50%/calc(100% - 20px) calc(100% - 20px) no-repeat,url(BASEorilla-h.webp) repeat-x,url(BASEorilla-v.webp) repeat-y,url(BASEorilla-d.webp) 100% 0 repeat-y,linear-gradient(#000,#000) 50% 100%/calc(100% - 20px) 11px no-repeat}'
+var CSS='.caja{position:absolute;z-index:9;right:28px;bottom:96px;width:300px;box-sizing:border-box;padding:16px 18px 18px;background:linear-gradient(rgba(14,13,13,.5),rgba(14,13,13,.5)),var(--papel);color:var(--hueso);filter:drop-shadow(0 10px 16px rgba(0,0,0,.7));mask:linear-gradient(#000,#000) 50%/calc(100% - 20px) calc(100% - 20px) no-repeat,url(BASEorilla-h.webp) repeat-x,url(BASEorilla-v.webp) repeat-y,url(BASEorilla-d.webp) 100% 0 repeat-y,linear-gradient(#000,#000) 50% 100%/calc(100% - 20px) 11px no-repeat}'
 +'.caja h5{margin:0 0 12px;font:22px/1 Hwangcheon,Arial;color:var(--hueso)}'
-+'.caja-x{position:absolute;top:14px;right:14px;width:22px;height:22px;padding:0;border:0;background:var(--tipos) -66px 0/88px 22px;color:#f3e7dc;font:14px/22px "Material Symbols Outlined";cursor:pointer}'
++'.caja-x{position:absolute;top:14px;right:14px;width:22px;height:22px;padding:0;border:0;background:var(--rojo);color:#f3e7dc;font:14px/22px "Material Symbols Outlined";cursor:pointer}'
 +'.caja iframe{display:block;width:100%;height:236px;border:0}'
 +'.rueda{--sombra:0;position:relative;width:176px;height:176px;margin:4px auto 14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,0) 97%,#0c0b0b),radial-gradient(closest-side,#fff,rgba(255,255,255,0)),conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);cursor:crosshair;touch-action:none}'
 +'.rueda::before{content:"";position:absolute;inset:-9px;border-radius:50%;padding:9px;background:var(--papel);filter:brightness(1.5);mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));pointer-events:none}'
@@ -158,9 +185,9 @@ var CSS='.caja{position:absolute;z-index:9;right:28px;bottom:108px;width:300px;b
 +'.caja label,.caja button.usar{font:700 9px/1.6 Arial;letter-spacing:1.3px;text-transform:uppercase}'
 +'.luz{display:flex;align-items:center;gap:12px}.luz input{flex:1;height:12px;margin:0;appearance:none;background:linear-gradient(90deg,#0c0b0b,var(--tono));border-radius:2px;cursor:pointer}.luz input::-webkit-slider-thumb{appearance:none;width:12px;height:22px;background:#e6e0d6;border:2px solid #121110}.luz input::-moz-range-thumb{width:8px;height:18px;border-radius:0;background:#e6e0d6;border:2px solid #121110}'
 +'.muestra{margin:12px 0;padding:9px 12px;background:var(--tinta);font:14px/1.4 Arial}'
-+'.tintas{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:12px}.tintas button{height:20px;padding:0;border:0;cursor:pointer;mask:var(--tipos) 0 0/400% 100%}.tintas button:hover{translate:0 -2px}'
++'.tintas{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:12px}.tintas button{height:20px;padding:0;border:0;cursor:pointer}.tintas button:hover{translate:0 -2px}'
 +'.hex{display:flex;gap:8px}.hex input{flex:1;min-width:0;height:36px;box-sizing:border-box;padding:0 12px;border:0;outline:0;background:var(--tinta);color:var(--hueso);font:14px Arial}.usar{width:104px;height:36px;padding:0;border:0;background:url(BASEpapeleta.webp) 0/100% 100%;color:#1c1a19;cursor:pointer}.usar:hover{rotate:-1.5deg}'
-+'.chatbox #letra{order:0;--i:"text_fields"}.chatbox #letra.puesta{background-position:-174px 0}'
++'.chatbox #letra{order:0;--i:"text_fields"}'
 +'.lista{display:grid;grid-template-columns:1fr 1fr;gap:5px}.lista button{height:36px;padding:0 10px;border:0;background:rgba(230,224,214,.1);color:#f6f1e8;font-size:13px;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}.lista button[value=Hwangcheon]{font-size:20px}.lista button:hover,.lista .esta{background:var(--rojo)}'
 +'@media (max-width:760px){.chatbox #chatbox>p:not(:has(.user-msg)) .msg{padding:0;text-align:center}.chatbox #chatbox>p:not(:has(.user-msg)) .date-and-time{display:none}}'
 +'.ausente #chatbox:has(#cb_connect_option)>p .msg::before{content:"Cerrado por ausencia"}';
@@ -186,6 +213,8 @@ function entrar(){
 	d.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
 	d.getElementById('message').addEventListener('input',anota);
 	new MutationObserver(menu).observe(d.body,{childList:true});
+	yendose=false;
+	vigila();
 	revisa();
 }
 new MutationObserver(quieta).observe(raiz,{attributeFilter:['class']});
